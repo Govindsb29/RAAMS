@@ -1,0 +1,9 @@
+package com.restaurant.orderservice.repository;
+
+import com.restaurant.orderservice.entity.RestaurantTable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface RestaurantTableRepository extends JpaRepository<RestaurantTable, Long> {
+    Optional<RestaurantTable> findByTableNumber(Integer tableNumber);
+}
