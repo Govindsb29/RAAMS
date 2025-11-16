@@ -3,8 +3,6 @@ package com.restaurant.orderservice.repository;
 import com.restaurant.orderservice.entity.TableReservation;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.List;
 

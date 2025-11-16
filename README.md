@@ -33,10 +33,14 @@ The Restaurant Order Management System (RAAMS) is designed to streamline restaur
 
 ---
 
-## Tech Stack
+
+## 🛠️ Technology Stack
 
 ### Backend
-- **Framework**: Spring Boot 3.x with Spring Web, Data JPA, Validation
+- Apache PDFBox (PDF generation)
+- Hibernate Validator
+- Lombok
+- **Framework**: Spring Boot 3.1.5 with Spring Web, Data JPA, Validation
 - **Database**: PostgreSQL
 - **ORM**: Hibernate with JPA
 - **Build Tool**: Maven
@@ -330,15 +334,81 @@ mvn spring-boot:run
 ```
 
 **Terminal 2 - Frontend:**
+Backend will start on `http://localhost:8080`
+
+### 4. Frontend Setup
+Navigate to frontend directory:
 ```bash
 cd frontend
+npm install
 npm start
 ```
 
+Frontend will start on `http://localhost:3000`
+
+## 🗂️ Project Structure
+
+```
+menuservice/
+├── src/
+│   ├── main/
+│   │   ├── java/com/raams/menuservice/
+│   │   │   ├── controller/      # REST API controllers
+│   │   │   ├── service/         # Business logic
+│   │   │   ├── repository/      # Data access layer
+│   │   │   ├── entity/          # JPA entities
+│   │   │   ├── dto/             # Data Transfer Objects
+│   │   │   └── exception/       # Custom exceptions
+│   │   └── resources/
+│   │       └── application.yml  # Configuration
+│   └── test/                    # Unit tests
+├── frontend/
+│   ├── src/
+│   │   ├── components/          # React components
+│   │   └── services/            # API services
+│   └── package.json
+├── pom.xml
+└── README.md
+```
+
+## 🔌 API Endpoints
+
+### Menu Items
+- `GET /api/menu-items` - Get all menu items
+- `GET /api/menu-items/{id}` - Get menu item by ID
+- `POST /api/menu-items` - Create new menu item
+- `PUT /api/menu-items/{id}` - Update menu item
+- `DELETE /api/menu-items/{id}` - Delete menu item
+
+### Orders
+- `POST /api/orders` - Create new order
+- `GET /api/orders/{id}` - Get order details
+- `PUT /api/orders/{id}` - Update order status
+
+### Billing
+- `POST /api/billing/generate` - Generate bill and PDF receipt
+- `GET /api/billing/download/{filename}` - Download PDF receipt
 ### Option 2: Build and Run as JAR
 
+### Restaurant Data
+- `GET /api/restaurant` - Get restaurant information
+- `PUT /api/restaurant` - Update restaurant information
+
+## 📄 Bill Generation
+
+The system generates professional PDF receipts with:
+- Restaurant information
+- Order details with aligned columns
+- Tax calculations (CGST, SGST, Service Charge)
+- Payment mode (Cash, Card, Online)
+- Receipt formatting with Courier font
+
+## 🧪 Testing
+
+Run backend tests:
 **Backend:**
 ```bash
+mvn test
 mvn clean package
 java -jar target/restaurant-order-service-1.0.0.jar
 ```
@@ -556,3 +626,14 @@ For issues, questions, or feedback:
 - [API Documentation](API.md)
 - [Database Schema Documentation](DATABASE.md) (optional)
 - [Development Guide](DEVELOPMENT.md) (optional)
+
+## 👨‍💻 Author
+
+**Govind**
+
+## 🙏 Acknowledgments
+
+- Spring Boot Documentation
+- React Documentation
+- Material-UI Team
+- Apache PDFBox

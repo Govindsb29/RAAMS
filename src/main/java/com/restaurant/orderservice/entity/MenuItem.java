@@ -37,17 +37,23 @@ public class MenuItem {
     @Column(name = "availability", nullable = false)
     private Boolean availability = true;
 
+    @Column(name = "is_veg", nullable = false)
+    @NotNull(message = "Vegetarian flag cannot be null")
+    private Boolean isVeg = true;
+
     // Default constructor
     public MenuItem() {}
 
     // Constructor with all fields except ID
-    public MenuItem(String name, String description, BigDecimal price, String category, Boolean availability) {
+    public MenuItem(String name, String description, BigDecimal price, String category, Boolean availability, Boolean isVeg) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.category = category;
         this.availability = availability != null ? availability : true;
+        this.isVeg = isVeg;
     }
+
 
     // Getters and Setters
     public Long getId() { return id; }
@@ -67,6 +73,13 @@ public class MenuItem {
 
     public Boolean getAvailability() { return availability; }
     public void setAvailability(Boolean availability) { this.availability = availability; }
+
+    public Boolean getIsVeg() {
+        return this.isVeg;
+    }
+    public void setIsVeg(Boolean isVeg) {
+        this.isVeg = isVeg;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -90,6 +103,7 @@ public class MenuItem {
                 ", price=" + price +
                 ", category='" + category + '\'' +
                 ", availability=" + availability +
-                '}';
+                ", isVeg=" + this.isVeg +
+                "}";
     }
 }

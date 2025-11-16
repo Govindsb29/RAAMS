@@ -63,5 +63,10 @@ public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
     Page<MenuItem> findByFiltersCaseInsensitive(@Param("category") String category,
                                                 @Param("availability") Boolean availability,
                                                 Pageable pageable);
+
+    Page<MenuItem> findByIsVeg(Boolean isVeg, Pageable pageable);
+
+    @Query("SELECT m FROM MenuItem m WHERE (:isVeg IS NULL OR m.isVeg = :isVeg) AND (:category IS NULL OR m.category = :category) AND (:availability IS NULL OR m.availability = :availability)")
+    Page<MenuItem> findByAllFilters(@Param("isVeg") Boolean isVeg, @Param("category") String category, @Param("availability") Boolean availability, Pageable pageable);
 }
 
